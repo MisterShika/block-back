@@ -1,0 +1,35 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Storenpm install -D typescript ts-node @types/node @types/express
+Thumbs.db
+
+# Build output
+dist/
+build/
+
+# Prisma
+prisma/.env
+prisma/migrations/*/README.md
+prisma/migrations/*/migration.sql
+# If you do not want to track generated client files, uncomment:
+# node_modules/.prisma/
+
+# PostgreSQL / local DB
+*.sqlite
+*.sqlite3
+dump.sql
