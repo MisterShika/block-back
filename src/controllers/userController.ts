@@ -1,18 +1,24 @@
 import { Request, Response } from "express";
-import * as userService from "../services/userService";
+import { loginUser, getMe } from "../services/userService";
 
-export async function getUsers(req: Request, res: Response) {
-    const users = await userService.getUsers();
-
-    res.json(users);
-}
-
-export async function login(req: Request, res: Response) {
+export async function userLoginController(req: Request, res: Response) {
   try {
     const { email, password } = req.body;
-    const result = await userService.loginUser(email, password);
+    const result = await loginUser(email, password);
     res.json(result);
   } catch (error) {
     res.status(401).json({ message: "Invalid credentials" });
+  }
+}
+
+export async function getMeController(req: Request, res: Response) {
+  try{
+    const user = await getMe(req.user?.id || 0);
+    if (!user) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Internal server error" });
   }
 }

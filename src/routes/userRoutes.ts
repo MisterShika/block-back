@@ -1,17 +1,11 @@
 import { Router } from "express";
-import { getUsers } from "../controllers/userController";
-import { loginUser } from "../services/userService";
+import { getMeController, userLoginController } from "../controllers/userController";
+import { authenticateToken } from "../middleware/authMiddleware";
 
 const router = Router();
 
-router.post("/login", async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    const result = await loginUser(email, password);
-    res.json(result);
-  } catch (error) {
-    res.status(401).json({ message: "Invalid credentials" });
-  }
-});
+router.post("/login", userLoginController);
+router.get("/me", authenticateToken, getMeController);
+
 
 export default router;
