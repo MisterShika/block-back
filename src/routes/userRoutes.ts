@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { getMeController, userLoginController } from "../controllers/userController";
+import { getMeController, postUserLoginController, getPublicUserController } from "../controllers/userController";
 import { authenticateToken } from "../middleware/authMiddleware";
 
 const router = Router();
 
-router.post("/login", userLoginController);
+router.post("/login", postUserLoginController);
+router.get("/:id", getPublicUserController);
 router.get("/me", authenticateToken, getMeController);
 
 

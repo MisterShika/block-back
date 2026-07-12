@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { loginUser, getMe } from "../services/userService";
 
-export async function userLoginController(req: Request, res: Response) {
+export async function postUserLoginController(req: Request, res: Response) {
   try {
     const { email, password } = req.body;
     const result = await loginUser(email, password);
@@ -21,4 +21,8 @@ export async function getMeController(req: Request, res: Response) {
   } catch (error) {
     res.status(500).json({ message: "Internal server error" });
   }
+}
+
+export async function getPublicUserController(req: Request, res: Response) {
+
 }
