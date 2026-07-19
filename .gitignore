@@ -33,3 +33,4 @@ prisma/migrations/*/migration.sql
 *.sqlite
 *.sqlite3
 dump.sql
+/src/generated/prisma
